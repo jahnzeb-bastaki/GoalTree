@@ -3,7 +3,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai'
 
 
 export default defineEventHandler(async (event) => {
-    const ai = new GoogleGenerativeAI("AIzaSyD8n9sXo2m1v5z5z5z5z5z5z5z5z5z5z5z5z5z5z5z5z5z5z5z5z5z5z5");
+    const ai = new GoogleGenerativeAI("AIzaSyB6jxeJ2bvbh2paJw_xKoFcL9uruxuM3BE");
     const model = ai.getGenerativeModel({ model: 'gemini-2.5-flash' });
     const body = await readBody(event);
     

@@ -11,6 +11,7 @@ export const useGoalStore = defineStore('goal', {
   actions: {
     setGoal(statement: string) {
       this.statement = statement;
+      console.log("give up")
     },
   },
 });

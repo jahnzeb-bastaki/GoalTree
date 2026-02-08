@@ -16,7 +16,7 @@ export const get_nodes = () => {
         loading.value = true
         error.value = null
         try {
-            const res = await $fetch('/server/api/call_gemini', {
+            const res = await $fetch('/api/call_gemini', {
             method: 'POST',
             body: { prompt }
         })
