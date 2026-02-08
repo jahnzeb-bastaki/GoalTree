@@ -13,8 +13,7 @@ const props = withDefaults(
     href?: string;
   }>(),
   {
-    label: 'Continue with Auth0',
-    href: '/auth/auth0',
+    label: 'Continue with Auth0'
   },
 );
 

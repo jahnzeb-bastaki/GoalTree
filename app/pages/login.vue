@@ -9,14 +9,65 @@
 
       <div class="action-column">
         <p class="action-hint">Log in to continue</p>
-        <AuthProviderButton label="Continue with Auth0" href="/auth/auth0" />
-        <p class="action-note">Switch providers by updating the button props later.</p>
+        <AuthUserInputField
+            v-model="email"
+            type="email" 
+            name="email"
+            placeholder="Email Address"
+            autocomplete="email"
+            label="Email Address"
+          />
+          <AuthUserInputField 
+            v-model="password"
+            name="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            label="Password"
+          />
+        <AuthProviderButton v-on:click="login" v-model="isLogin" label="Continue with Auth0" />
       </div>
     </section>
   </main>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue';
+import GoalTreeLogo from '~/components/GoalTreeLogo.vue';
+import AuthUserInputField from '~/components/AuthUserInputField.vue';
+import AuthProviderButton from '~/components/AuthProviderButton.vue';
+
+const email = ref('');
+const password = ref('');
+const isLogin = ref(false);
+const client = useSupabaseClient();
+const isLoggedIn = useState('isLoggedIn', () => false);
+const userEmail = useState<string | null>('userEmail', () => null);
+
+const login = async () => {
+  try {
+    const { error, } = await client.auth.signInWithPassword({
+      email: email.value,
+      password: password.value,
+    });
+    if (error) throw error;
+    isLoggedIn.value = true;
+    userEmail.value = email.value;
+  } catch (error) {
+    console.error('Login error:', error);
+  }
+};
+
+const user = useSupabaseUser();
+
+onMounted(() => {
+  watchEffect(() => {
+    if (user.value) {
+      navigateTo('/');
+    }
+  });
+});
+
+</script>
 
 <style scoped>
 :global(body) {

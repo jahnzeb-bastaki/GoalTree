@@ -1,5 +1,10 @@
 import { defineNuxtRouteMiddleware, navigateTo } from "nuxt/app";
 
-export default defineNuxtRouteMiddleware(() => {
-  return navigateTo('/login', { replace: true });
+export default defineNuxtRouteMiddleware((to, from) => {
+  const isLoggedIn = useState<boolean>('isLoggedIn').value;
+
+  if (!isLoggedIn) {
+    return navigateTo('/login', { replace: true });
+  }
+  // if logged in, either allow or navigate with replace: false, etc.
 });
