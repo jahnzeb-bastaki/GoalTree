@@ -9,7 +9,7 @@
 
       <div class="action-column">
         <p class="action-hint">Log in to continue</p>
-        <AuthUserInputField
+        <UserInputField
             v-model="email"
             type="email" 
             name="email"
@@ -17,7 +17,7 @@
             autocomplete="email"
             label="Email Address"
           />
-          <AuthUserInputField 
+          <UserInputField 
             v-model="password"
             name="password"
             placeholder="Password"
@@ -33,7 +33,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import GoalTreeLogo from '~/components/GoalTreeLogo.vue';
-import AuthUserInputField from '~/components/AuthUserInputField.vue';
+import UserInputField from '~/components/UserInputField.vue';
 import AuthProviderButton from '~/components/AuthProviderButton.vue';
 
 const email = ref('');
@@ -62,7 +62,7 @@ const user = useSupabaseUser();
 onMounted(() => {
   watchEffect(() => {
     if (user.value) {
-      navigateTo('/');
+      navigateTo('/questionare');
     }
   });
 });

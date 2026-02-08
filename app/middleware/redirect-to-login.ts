@@ -4,7 +4,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
   const isLoggedIn = useState<boolean>('isLoggedIn').value;
 
   if (!isLoggedIn) {
-    return navigateTo('/login', { replace: true });
+    return navigateTo('/login', { replace: !isLoggedIn });
   }
   // if logged in, either allow or navigate with replace: false, etc.
 });
