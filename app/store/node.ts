@@ -26,6 +26,7 @@ export const useNodeStore = defineStore('nodes', {
     setNodes(workflow: Workflow) {
       this.basic_info = workflow.basic_info
       this.tasks = workflow.tasks
+      console.log("Nodes set in store:", this.tasks)
     }
   }
 })

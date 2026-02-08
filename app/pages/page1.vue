@@ -1,21 +1,27 @@
 <template>
   <div>
-    <button @click="runTest">Run Test</button>
+    <button @click="runAndRedirect">Run Test</button>
+
     <div v-if="loading">Loading...</div>
     <div v-if="error">Error: {{ error.message }}</div>
-    <div v-if="response">
-      <pre>{{ JSON.stringify(response, null, 2) }}</pre>
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { test } from "~/composables/test";
+import { useRouter } from '#app'
+import { test } from '~/composables/test'
+import { useNodeStore } from '~/store/node'
 
-const { response, loading, error, runTest } = test();
+const router = useRouter()
+const store = useNodeStore()
+
+const { response, loading, error, runTest } = test()
+
+async function runAndRedirect() {
+  await runTest()
+  if (!response.value) return
+  console.log(response.value)
+  store.setNodes(response.value)
+  router.push('/workflow')
+}
 </script>
-
-<style scoped>
-/* Your styles here */
-</style>
-
