@@ -1,10 +1,6 @@
 // src/stores/questions.ts
 import { defineStore } from 'pinia'
 
-/**
- * Question schema
- */
-export type QuestionType = 'dropdown' | 'textbox' | 'yes/no'
 
 export interface UserForm {
   email: string
